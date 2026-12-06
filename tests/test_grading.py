@@ -20,6 +20,12 @@ def test_simpleqa_parse():
     assert _parse_simpleqa_grade("garbled") == "not_attempted"
 
 
+def test_simpleqa_reasoning_tags():
+    assert _parse_simpleqa_grade("<think>Is this incorrect?\nNo.</think>\nA") == "correct"
+    assert _parse_simpleqa_grade("<think>Probably correct.</think>\nB") == "incorrect"
+    assert _parse_simpleqa_grade("<think>Probably correct.</think>") == "not_attempted"
+
+
 def test_fresheval_parse():
     assert _parse_fresheval_grade("evaluation: correct") == "correct"
     assert _parse_fresheval_grade("...\nevaluation: incorrect") == "incorrect"

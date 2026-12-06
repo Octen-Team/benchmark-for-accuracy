@@ -34,7 +34,8 @@ _SQA_MAP = {"A": "correct", "B": "incorrect", "C": "not_attempted"}
 
 def _parse_simpleqa_grade(raw: str) -> str:
     """Parse the A/B/C output of the official SimpleQA grader (ported)."""
-    text = (raw or "").strip()
+    # The judge can mention a different grade inside its reasoning.
+    text = re.sub(r"<think>.*?</think>", "", raw or "", flags=re.S | re.I).strip()
     if text.upper() in _SQA_MAP:
         return _SQA_MAP[text.upper()]
     m = re.match(r"^([ABC])\b", text.upper())
